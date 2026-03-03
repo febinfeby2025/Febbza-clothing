@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurti · Febbza</title>
+  <!-- Font Awesome 6 (latest free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font for modern elegance -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #fbf9ff;
+      color: #1e1e2f;
+      line-height: 1.5;
+    }
+
+    /* ===== NAVBAR — crisp dark ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b0b14;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar a {
+      color: #f0f0f5;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar a:hover {
+      color: #d4a373;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-center {
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    /* hamburger */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ===== PAGE HEADER ===== */
+    .category-header {
+      background: linear-gradient(145deg, #fff5f5 0%, #fef6f6 100%);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .category-header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #2d1b3c, #9d5b7e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.2rem;
+    }
+
+    .category-header p {
+      color: #a65d7c;
+      font-size: 1.2rem;
+      font-weight: 300;
+      font-style: italic;
+    }
+
+    /* ===== PRODUCT GRID — airy & elegant ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 2rem;
+      padding: 3rem 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* product card */
+    .product-card {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 1.5rem 1.2rem 1.8rem;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255,255,255,0.6);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      background: white;
+      box-shadow: 0 28px 40px -16px rgba(140, 80, 120, 0.2);
+      border-color: #fadadd;
+    }
+
+    .product-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 24px;
+      background: #f7eef5;
+      margin-bottom: 1.2rem;
+      box-shadow: 0 12px 25px -10px rgba(60, 30, 50, 0.15);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.02);
+    }
+
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1e1e2f;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #a13e6b;
+      background: #ffecf0;
+      padding: 0.3rem 1.2rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 0.8rem 0 1.2rem;
+      border: 1px solid #ffd9e2;
+    }
+
+    /* add to cart button — refined */
+    .add-btn {
+      background: #1e1e2f;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      width: 100%;
+      max-width: 200px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 8px 16px -6px #1e1e2f80;
+      border: 1px solid #2e2e45;
+    }
+
+    .add-btn i {
+      font-size: 0.95rem;
+    }
+
+    .add-btn:hover {
+      background: #d4a373;
+      color: #0b0b14;
+      border-color: #d4a373;
+      box-shadow: 0 12px 22px -10px #b2804a;
+    }
+
+    /* ===== FOOTER — elegant dark ===== */
+    .footer {
+      background: #0b0b14;
+      color: #b9b9d6;
+      padding: 3rem 2.5rem;
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+
+    .footer h3 {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer p, .footer a {
+      color: #b0b0cf;
+      text-decoration: none;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .footer a:hover {
+      color: #d4a373;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+    }
+
+    .social-icons a {
+      font-size: 1.4rem;
+      color: #b0b0cf;
+      transition: color 0.2s;
+    }
+
+    .social-icons a:hover {
+      color: #d4a373;
+    }
+
+    /* toast notification */
+    .toast-message {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e1e2f;
+      color: white;
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 20px 35px -8px #1e1e2f;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      border: 1px solid #d4a373;
+      animation: fadeUp 0.3s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* ===== mobile ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 1.2rem;
+      }
+
+      .nav-center, .nav-right {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: #0b0b14;
+        padding: 1rem 0 0.5rem;
+        gap: 0.7rem;
+      }
+
+      .nav-center.active, .nav-right.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .category-header h1 {
+        font-size: 2.4rem;
+      }
+
+      .product-grid {
+        padding: 2rem 1.2rem;
+        gap: 1.2rem;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+      /* Wishlist Button Styles */
+.wishlist-btn {
+  background: #f5f2ff;
+  border: none;
+  color: #b13e6b;
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.wishlist-btn:hover {
+  background: #b13e6b;
+  color: white;
+  transform: scale(1.05);
+}
+
+.wishlist-btn:active {
+  transform: scale(0.95);
+}
+
+/* Active state (when item is in wishlist) */
+.wishlist-btn.active {
+  background: #b13e6b;
+  color: white;
+}
+
+.wishlist-btn.active i {
+  font-weight: 900; /* Solid heart when active */
+}
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></span>
+        <a href="index.html" style="font-weight:600; letter-spacing:-0.3px;">febbza</a>
+      </div>
+      <div class="nav-center" id="nav-center">
+        <a href="index.html">Home</a>
+        <a href="mens.html">Men</a>
+        <a href="womens.html">Women</a>
+        <a href="kids.html">Kids</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About</a>
+      </div>
+      <div class="nav-right" id="nav-right">
+        <a href="cart.html" aria-label="Shopping cart"><i class="fas fa-shopping-cart"></i><span style="margin-left:5px;">cart</span></a>
+        <a href="wishlist.html" aria-label="Wishlist"><i class="fas fa-heart"></i></a>
+        <a href="login.html" aria-label="User account"><i class="fas fa-user"></i></a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== CATEGORY HEADER ===== -->
+  <div class="category-header">
+    <h1>kurti</h1>
+    <p>graceful · embroidered · everyday luxury</p>
+  </div>
+
+  <!-- ===== PRODUCT GRID ===== -->
+  <main class="product-grid" id="product-grid"></main>
+
+ <!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="footer-section">
+    <a href="about.html"><h3 id="about">about us</h3>
+    <p>We bring you the latest styles with a timeless touch — affordable, conscious, and curated.</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-section">
+    <h3>quick links</h3>
+    <a href="#">FAQs</a>
+    <a href="#">Shipping & returns</a>
+    <a href="#">size guide</a>
+    <a href="#">gift cards</a>
+  </div>
+
+  <div class="footer-section">
+    <a href="contact.html"><h3>contact</h3>
+    <p><i class="fas fa-envelope" style="margin-right:8px;"></i> hello@febbzaclothing.in</p>
+    <p><i class="fas fa-phone-alt" style="margin-right:8px;"></i> +91 012 345 6789</p>
+    <p><i class="fas fa-map-pin" style="margin-right:8px;"></i> kerala · India</p>
+  </div>
+</footer>
+
+  <!-- menu toggle script -->
+  <script>
+    (function() {
+      const menuToggle = document.getElementById("menu-toggle");
+      const navCenter = document.getElementById("nav-center");
+      const navRight = document.getElementById("nav-right");
+
+      if (menuToggle) {
+        menuToggle.addEventListener("click", () => {
+          navCenter.classList.toggle("active");
+          navRight.classList.toggle("active");
+        });
+      }
+    })();
+  </script>
+
+  <!-- main product & cart script -->
+  <script>
+    (function() {
+      // ---------- PRODUCT DATA (based on your images) ----------
+      const products = [
+        { name: 'A-line Cotton Kurti', price: 499, image: 'kurti 1.jpg' },
+        { name: 'Printed Rayon Kurti', price: 499, image: 'kurti 2.jpg' },
+        { name: 'Embroidered Neck Kurti', price: 699, image: 'kurti 3.jpg' },
+        { name: 'Straight Cut Kurti', price: 699, image: 'kurti 4.jpg' },
+        { name: 'Anarkali Kurti', price: 599, image: 'kurti 5.jpg' },
+        { name: 'Cotton Floral Kurti', price: 499, image: 'kurti.jpg' },
+        { name: 'Short Kurti', price: 399, image: 'kurti 7.jpg' },
+        { name: 'Festival Wear Kurti', price: 599, image: 'kurti 8.jpg' },
+        { name: 'Linen Blend Kurti', price: 599, image: 'kurti 9.jpg' },
+        { name: 'Block Print Kurti', price: 499, image: 'kurti 10.jpg' },
+        { name: 'Designer Kurti', price: 699, image: 'kurti 11.jpg' },
+        { name: 'Casual Daily Kurti', price: 399, image: 'kurti 12.jpg' }
+      ];
+
+       const grid = document.getElementById('product-grid');
+    if (!grid) return;
+
+    // Render products dynamically with wishlist buttons
+    function renderProducts() {
+      let html = '';
+      products.forEach((prod, idx) => {
+        const imgSrc = prod.image || `https://via.placeholder.com/300x400?text=top+${idx+1}`;
+        const safeName = prod.name.replace(/'/g, "\\'");
+        
+        html += `
+          <div class="product-card" data-idx="${idx}">
+            <img src="${imgSrc}" alt="${prod.name}" loading="lazy">
+            <div class="product-name">${prod.name}</div>
+            <span class="price">₹${prod.price}</span>
+            <div style="display: flex; gap: 0.8rem; justify-content: center; width: 100%;">
+              <!-- Add to Cart Button -->
+              <button class="add-btn" onclick="addToCart('${safeName}', ${prod.price}, '${imgSrc}')">
+                <i class="fas fa-shopping-bag"></i> add
+              </button>
+              
+              <!-- Wishlist Button -->
+              <button class="wishlist-btn" 
+                      data-product="${safeName}"
+                      data-price="${prod.price}"
+                      onclick="addToWishlist('${safeName}', ${prod.price}, '${imgSrc}')">
+                <i class="fas fa-heart"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      grid.innerHTML = html;
+    }
+
+    renderProducts();
+
+    // ---------- ADD TO CART FUNCTION ----------
+    window.addToCart = function(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      cart.push({
+        name: name,
+        price: price,
+        image: image,
+        quantity: 1
+      });
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      showToast(`✨ ${name} added to cart`);
+    };
+
+    // ---------- ADD TO WISHLIST FUNCTION ----------
+    window.addToWishlist = function(name, price, image) {
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      
+      // Check if item already exists in wishlist
+      const exists = wishlist.some(item => item.name === name && item.price === price);
+      
+      if (exists) {
+        // Remove from wishlist
+        wishlist = wishlist.filter(item => !(item.name === name && item.price === price));
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        showToast(`💔 ${name} removed from wishlist`);
+        
+        // Update button state
+        updateWishlistButtonState(name, price, false);
+        return;
+      }
+      
+      // Add to wishlist
+      wishlist.push({
+        name: name,
+        price: price,
+        image: image,
+        addedAt: new Date().toISOString()
+      });
+      
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      showToast(`❤️ ${name} added to wishlist`);
+      
+      // Update button state
+      updateWishlistButtonState(name, price, true);
+    };
+
+    // Helper to update wishlist button appearance
+    function updateWishlistButtonState(name, price, isActive) {
+      document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        if (btn.getAttribute('data-product') === name && 
+            btn.getAttribute('data-price') == price) {
+          if (isActive) {
+            btn.classList.add('active');
+          } else {
+            btn.classList.remove('active');
+          }
+        }
+      });
+    }
+
+    // Initialize wishlist button states on page load
+    function initializeWishlistButtons() {
+      const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      
+      document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        const productName = btn.getAttribute('data-product');
+        const productPrice = btn.getAttribute('data-price');
+        
+        if (productName && productPrice) {
+          const exists = wishlist.some(item => 
+            item.name === productName && item.price === parseInt(productPrice)
+          );
+          
+          if (exists) {
+            btn.classList.add('active');
+          }
+        }
+      });
+    }
+
+    // Toast notification function
+    function showToast(message) {
+      const existingToast = document.querySelector('.toast-message');
+      if (existingToast) existingToast.remove();
+
+      const toast = document.createElement('div');
+      toast.className = 'toast-message';
+      toast.innerHTML = message;
+      document.body.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    // Call initialization after rendering
+    setTimeout(initializeWishlistButtons, 100);
+  })();
+</script>
+
+<!-- Add these styles to your existing CSS -->
+<style>
+  /* Wishlist Button Styles */
+  .wishlist-btn {
+    background: #f5f2ff;
+    border: none;
+    color: #b13e6b;
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  .wishlist-btn:hover {
+    background: #b13e6b;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  .wishlist-btn:active {
+    transform: scale(0.95);
+  }
+
+  .wishlist-btn.active {
+    background: #b13e6b;
+    color: white;
+  }
+
+  .wishlist-btn.active i {
+    font-weight: 900;
+  }
+
+  /* Toast notification */
+  .toast-message {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e1e2f;
+    color: white;
+    padding: 1rem 2.2rem;
+    border-radius: 60px;
+    font-weight: 500;
+    box-shadow: 0 20px 35px -8px #1e1e2f;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border: 1px solid #d4a373;
+    animation: fadeUp 0.3s ease;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, 20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  /* Container for buttons */
+  .product-card .add-btn {
+    flex: 1;
+  }
+</style>
+
+  <!-- fallback for older browsers: ensure addToCart is globally reachable -->
+  <script>
+    // ensure no matter what, addToCart works (already defined above, but double‑check)
+    window.addToCart = window.addToCart || function(name, price, image) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price, image, quantity: 1 });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert('Added to cart!');
+    };
+  </script>
+  <!-- ensure addToCart is globally reachable (already is) -->
+</body>
+</html>

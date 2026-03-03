@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Febbza Cart · your curated basket</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Font for a refined touch -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f5f7fb;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh; /* Make body take at least full viewport height */
+      color: #1e1e2f;
+      line-height: 1.5;
+    }
+
+    /* Main content wrapper to push footer down */
+    .main-content {
+      flex: 1 0 auto; /* This grows to take available space */
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== refined navbar ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b0b14;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .navbar a {
+      color: #f0f0f5;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      transition: all 0.2s;
+    }
+
+    .navbar a:hover {
+      color: #d4a373;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-center {
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.6rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ===== page heading with soft accent ===== */
+    .page-header {
+      text-align: center;
+      padding: 2.5rem 1.5rem 0.5rem;
+    }
+
+    .page-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(145deg, #1e1e2f, #3a3a5f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+      margin-bottom: 0.2rem;
+    }
+
+    .subhead {
+      color: #6b6b8b;
+      font-weight: 400;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== cart container — spacious & airy ===== */
+    .cart-container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      width: 100%;
+    }
+
+    /* elegant cart card */
+    .cart-item {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(2px);
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.25s ease;
+    }
+
+    .cart-item:hover {
+      box-shadow: 0 25px 40px -16px rgba(80, 60, 120, 0.18);
+      background: white;
+      border-color: #e9d8fd;
+    }
+
+    .cart-left {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex: 2;
+    }
+
+    .cart-item img {
+      width: 120px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 12px 25px -10px rgba(30,30,50,0.2);
+      transition: transform 0.2s;
+      background: #f8f4ff;
+    }
+
+    .cart-item:hover img {
+      transform: scale(1.02);
+    }
+
+    .cart-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cart-info strong {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1e1e2f;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #5a3e85;
+      background: #f1eaff;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    /* quantity controller — smooth */
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .quantity button {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: #1e1e2f;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 500;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quantity button:hover {
+      background: #d4a373;
+      color: #0b0b14;
+    }
+
+    .quantity span {
+      font-weight: 600;
+      font-size: 1.2rem;
+      min-width: 30px;
+      text-align: center;
+    }
+
+    .cart-right {
+      text-align: right;
+      min-width: 160px;
+    }
+
+    .cart-right p {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e1e2f;
+      margin-bottom: 0.8rem;
+      background: #faf7ff;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    .remove-btn {
+      background: none;
+      border: 1.5px solid #f0dbea;
+      color: #b13e6b;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .remove-btn i {
+      font-size: 0.95rem;
+    }
+
+    .remove-btn:hover {
+      background: #b13e6b;
+      border-color: #b13e6b;
+      color: white;
+    }
+
+    /* ===== SUMMARY CARD (total + clear + BUY NOW) ===== */
+    .cart-summary {
+      max-width: 1000px;
+      margin: 1rem auto 3rem;
+      padding: 1.8rem 2.5rem;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(230, 220, 250, 0.6);
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      width: 100%;
+    }
+
+    .total-area {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .total-label {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #5a5a7a;
+    }
+
+    .total-value {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #1e1e2f;
+      letter-spacing: -0.02em;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .clear-btn {
+      background: #f5f2ff;
+      border: none;
+      color: #4c3c6b;
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid #e1d6f5;
+    }
+
+    .clear-btn:hover {
+      background: #1e1e2f;
+      color: white;
+      border-color: #1e1e2f;
+    }
+
+    /* ----- BUY NOW BUTTON (elegant & eye-catching) ----- */
+    .buy-now-btn {
+      background: #1e1e2f;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.9rem 2.4rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      letter-spacing: 0.3px;
+      box-shadow: 0 10px 18px -8px #1e1e2f80;
+      border: 1px solid #2e2e45;
+    }
+
+    .buy-now-btn i {
+      font-size: 1rem;
+    }
+
+    .buy-now-btn:hover {
+      background: #d4a373;
+      color: #0b0b14;
+      border-color: #d4a373;
+      box-shadow: 0 14px 24px -10px #b2804a;
+    }
+
+    .empty-cart-message {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: white;
+      border-radius: 40px;
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #8b8bb0;
+      box-shadow: inset 0 2px 10px #f0ecf9;
+      border: 1px dashed #cfc6e6;
+    }
+
+    .empty-cart-message i {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 1rem;
+      color: #cbb8e3;
+    }
+
+    /* ===== footer - now always at bottom ===== */
+    .footer {
+      background: #0b0b14;
+      color: #a6a6c0;
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+      flex-shrink: 0; /* Prevent footer from shrinking */
+      width: 100%;
+      margin-top: auto; /* Push to bottom when content is short */
+    }
+
+    /* ===== mobile responsive ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .nav-center, .nav-right {
+        display: none;
+        width: 100%;
+        background: #0b0b14;
+        padding: 1rem 0 0.5rem;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .nav-center.active, .nav-right.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+      }
+
+      .cart-left {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+
+      .cart-item img {
+        width: 90px;
+        height: 115px;
+      }
+
+      .cart-right {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 0.5rem;
+      }
+
+      .cart-right p {
+        font-size: 1.3rem;
+        margin-bottom: 0;
+      }
+
+      .cart-summary {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        margin: 1.5rem 1.2rem;
+        padding: 1.8rem 1.5rem;
+      }
+
+      .total-area {
+        justify-content: center;
+      }
+
+      .summary-actions {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .buy-now-btn, .clear-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    /* small tweaks */
+    button {
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+    }
+
+    hr {
+      border: 0.5px solid #eaeef5;
+      margin: 1.5rem 0;
+    }
+
+    /* price in left info */
+    .item-price-indicator {
+      background: #eae2f5;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Main content wrapper to control footer positioning -->
+<div class="main-content">
+  <!-- refined header with icon toggle -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></span>
+      <a href="index.html" style="font-weight:600; letter-spacing:-0.3px;">febbza</a>
+    </div>
+
+    <div class="nav-center" id="nav-center">
+      <a href="index.html">Home</a>
+      <a href="mens.html">Men</a>
+      <a href="womens.html">Women</a>
+      <a href="kids.html">Kids</a>
+      <a href="#" style="color:#d4a373;">new&nbsp;in</a>
+    </div>
+
+    <div class="nav-right" id="nav-right">
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i><span style="margin-left:5px;">cart</span></a>
+      <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+      <a href="login.html"><i class="fas fa-user"></i></a>
+    </div>
+  </nav>
+
+  <!-- page intro -->
+  <div class="page-header">
+    <span class="page-title">your basket</span>
+    <div class="subhead"><i class="fas fa-chevron-right" style="font-size:0.7rem; margin:0 6px;"></i> curated just for you</div>
+  </div>
+
+  <!-- cart container (dynamic) -->
+  <div class="cart-container" id="cart-container"></div>
+
+  <!-- summary panel (total + clear + BUY NOW) -->
+  <div class="cart-summary" id="cart-summary" style="display: none;">
+    <div class="total-area">
+      <span class="total-label">total</span>
+      <span class="total-value" id="total-price">₹0</span>
+    </div>
+    <div class="summary-actions">
+      <button class="buy-now-btn" id="buyNowBtn"><i class="fas fa-bolt"></i> Buy now</button>
+      <button class="clear-btn" onclick="clearCart()"><i class="fas fa-trash-alt"></i> Clear</button>
+    </div>
+  </div>
+</div> <!-- end main-content -->
+
+<footer class="footer">
+  © 2026 febbza.clothing — timeless style, thoughtfully made.
+</footer>
+
+<script>
+  (function() {
+    // load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // DOM elements
+    const container = document.getElementById("cart-container");
+    const totalSpan = document.getElementById("total-price");
+    const summaryDiv = document.getElementById("cart-summary");
+    const buyNowBtn = document.getElementById("buyNowBtn");
+
+    // ensure each item has quantity
+    cart = cart.map(item => {
+      return { ...item, quantity: item.quantity || 1 };
+    });
+
+    function saveCart() {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function displayCart() {
+      if (!container) return;
+
+      let total = 0;
+      let html = '';
+
+      if (!cart || cart.length === 0) {
+        container.innerHTML = `<div class="empty-cart-message">
+          <i class="fas fa-shopping-bag"></i>
+          your basket feels light · explore our collection
+        </div>`;
+        if (summaryDiv) summaryDiv.style.display = 'none';
+        return;
+      }
+
+      // build items
+      cart.forEach((item, index) => {
+        const itemTotal = (item.price || 0) * item.quantity;
+        total += itemTotal;
+
+        // fallback image if needed
+        const imageUrl = item.image || 'https://via.placeholder.com/130x160?text=item';
+
+        html += `
+          <div class="cart-item" data-index="${index}">
+            <div class="cart-left">
+              <img src="${imageUrl}" alt="${item.name || 'product'}" loading="lazy">
+              <div class="cart-info">
+                <strong>${item.name || 'Unnamed item'}</strong>
+                <span class="price"><i class="fas fa-tag" style="margin-right:6px;"></i>₹${item.price}</span>
+                <div class="quantity">
+                  <button onclick="changeQty(${index}, -1)" aria-label="decrease quantity"><i class="fas fa-minus"></i></button>
+                  <span>${item.quantity}</span>
+                  <button onclick="changeQty(${index}, 1)" aria-label="increase quantity"><i class="fas fa-plus"></i></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cart-right">
+              <p>₹${itemTotal}</p>
+              <button class="remove-btn" onclick="removeItem(${index})"><i class="fas fa-times-circle"></i> remove</button>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+      if (summaryDiv) {
+        summaryDiv.style.display = 'flex';
+        totalSpan.innerText = '₹' + total;
+      }
+
+      // sync cart changes (in case any modifications happened)
+      saveCart();
+    }
+
+    // modify quantity
+    window.changeQty = function(index, delta) {
+      if (!cart[index]) return;
+
+      cart[index].quantity += delta;
+
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+
+      displayCart();
+    };
+
+    window.removeItem = function(index) {
+      if (cart[index]) {
+        cart.splice(index, 1);
+        displayCart();
+      }
+    };
+
+    window.clearCart = function() {
+      cart = [];
+      localStorage.removeItem("cart");
+      displayCart();
+    };
+
+    // ---------- BUY NOW FUNCTIONALITY ----------
+    function handleBuyNow() {
+      if (!cart || cart.length === 0) {
+        alert('Your cart is empty — add some beautiful pieces first ✨');
+        return;
+      }
+
+      // Calculate total
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+      // You can replace this with a redirect to checkout page, or an API call.
+      // Here we show a friendly summary and simulate proceeding.
+      const itemCount = cart.reduce((cnt, item) => cnt + item.quantity, 0);
+      const confirmation = confirm(
+        `🛍️ Proceed to checkout?\n\n` +
+        `Items: ${itemCount}\n` +
+        `Total: ₹${totalAmount}\n\n` +
+        `Click OK to continue (demo).`
+      );
+
+      if (confirmation) {
+        // In a real store: window.location.href = '/checkout';
+        alert('✨ This is a demo — in a real store you’d go to checkout. Your cart is ready!');
+        // Optional: clear cart? Usually we don't clear until payment success.
+        // But for demo we can leave it.
+      }
+    }
+
+    if (buyNowBtn) {
+      buyNowBtn.addEventListener('click', handleBuyNow);
+    }
+
+    // mobile menu toggle
+    const toggleBtn = document.getElementById("menu-toggle");
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function() {
+        document.getElementById("nav-center")?.classList.toggle("active");
+        document.getElementById("nav-right")?.classList.toggle("active");
+      });
+    }
+
+    // initial render
+    displayCart();
+
+    // (optional) listen to storage changes if multiple tabs
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'cart') {
+        cart = JSON.parse(e.newValue) || [];
+        cart = cart.map(item => ({ ...item, quantity: item.quantity || 1 }));
+        displayCart();
+      }
+    });
+
+  })();
+</script>
+
+<!-- ensure that all functions are globally reachable (they are) but we also attach for safety -->
+</body>
+</html>

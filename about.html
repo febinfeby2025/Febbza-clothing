@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About · Febbza</title>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Font for elegance -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #faf9fc;
+      color: #1e1e2f;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== NAVBAR — crisp dark ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b0b14;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar a {
+      color: #f0f0f5;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar a:hover {
+      color: #d4a373;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-center {
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    /* hamburger */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      text-align: center;
+      padding: 4rem 1.5rem 2rem;
+      background: linear-gradient(145deg, #f8f3ff 0%, #ffffff 100%);
+    }
+
+    .page-header h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1e1e2f, #735d78);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      color: #6b6b8b;
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ===== HERO STORY SECTION ===== */
+    .story-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .story-content h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1e1e2f;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .story-content h2 span {
+      color: #d4a373;
+    }
+
+    .story-content p {
+      color: #5a5a7a;
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .story-image {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 40px -16px rgba(0,0,0,0.15);
+      height: 500px;
+      background: #eae2f5;
+      background-image: url('https://images.unsplash.com/photo-1441984904996-1380e4c53e35?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .story-image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      color: white;
+      padding: 2rem;
+    }
+
+    .story-image-overlay p {
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .story-image-overlay small {
+      opacity: 0.8;
+    }
+
+    /* ===== VALUES SECTION ===== */
+    .values-section {
+      background: white;
+      padding: 5rem 2rem;
+      margin: 3rem 0;
+    }
+
+    .values-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .values-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1e1e2f;
+      margin-bottom: 1rem;
+    }
+
+    .values-header p {
+      color: #6b6b8b;
+      font-size: 1.1rem;
+    }
+
+    .values-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .value-card {
+      background: #faf9fc;
+      border-radius: 28px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(230, 220, 250, 0.6);
+      transition: all 0.25s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 40px -16px rgba(110, 60, 90, 0.15);
+      border-color: #d4a373;
+    }
+
+    .value-icon {
+      width: 70px;
+      height: 70px;
+      background: #f1eaff;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+
+    .value-icon i {
+      font-size: 2rem;
+      color: #5a3e85;
+    }
+
+    .value-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #1e1e2f;
+    }
+
+    .value-card p {
+      color: #5a5a7a;
+      line-height: 1.6;
+    }
+
+    /* ===== TEAM SECTION ===== */
+    .team-section {
+      max-width: 1200px;
+      margin: 5rem auto;
+      padding: 0 2rem;
+    }
+
+    .team-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .team-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1e1e2f;
+      margin-bottom: 1rem;
+    }
+
+    .team-header p {
+      color: #6b6b8b;
+      font-size: 1.1rem;
+    }
+
+    .team-grid {
+      display: flex;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .team-member {
+      text-align: center;
+    }
+
+    .member-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 15px 30px -12px rgba(0,0,0,0.2);
+      border: 3px solid white;
+    }
+
+    .member-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .team-member h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #1e1e2f;
+    }
+
+    .team-member p {
+      color: #d4a373;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .member-social {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .member-social a {
+      width: 36px;
+      height: 36px;
+      background: #f5f2ff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4c3c6b;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .member-social a:hover {
+      background: #d4a373;
+      color: white;
+    }
+
+    /* ===== STATS SECTION ===== */
+    .stats-section {
+      background: linear-gradient(135deg, #1e1e2f 0%, #2a2438 100%);
+      color: white;
+      padding: 5rem 2rem;
+      border-radius: 40px;
+      margin: 3rem 2rem;
+    }
+
+    .stats-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 3rem;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #d4a373;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-item p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #0b0b14;
+      color: #b9b9d6;
+      padding: 3rem 2.5rem;
+      margin-top: 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+
+    .footer h3 {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer p, .footer a {
+      color: #b0b0cf;
+      text-decoration: none;
+      line-height: 1.8;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .footer a:hover {
+      color: #d4a373;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 1.2rem;
+      }
+
+      .nav-center, .nav-right {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: #0b0b14;
+        padding: 1rem 0 0.5rem;
+        gap: 0.7rem;
+      }
+
+      .nav-center.active, .nav-right.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .page-header h1 {
+        font-size: 2.4rem;
+      }
+
+      .story-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .story-content h2 {
+        font-size: 2rem;
+      }
+
+      .stats-section {
+        margin: 2rem 1rem;
+        padding: 3rem 1rem;
+      }
+
+      .stat-item h3 {
+        font-size: 2.2rem;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </span>
+      <a href="index.html" style="font-weight:600; letter-spacing:-0.3px;">febbza</a>
+    </div>
+
+    <div class="nav-center" id="nav-center">
+      <a href="index.html">Home</a>
+      <a href="mens.html">Men</a>
+      <a href="womens.html">Women</a>
+      <a href="kids.html">Kids</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html" style="color:#d4a373;">About</a>
+    </div>
+
+    <div class="nav-right" id="nav-right">
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i><span style="margin-left:5px;">cart</span></a>
+      <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+      <a href="login.html"><i class="fas fa-user"></i></a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== PAGE HEADER ===== -->
+<div class="page-header">
+  <h1>our story</h1>
+  <p>Discover the passion behind Febbza.clothing — where timeless elegance meets modern comfort.</p>
+</div>
+
+<!-- ===== STORY SECTION ===== -->
+<div class="story-section">
+  <div class="story-content">
+    <h2>crafting style <span>since 2026</span></h2>
+    <p>Febbza was born from a simple belief: fashion should empower you to express your true self. What started as a small boutique in Kerala has grown into a beloved destination for those who seek quality, comfort, and timeless design.</p>
+    <p>Our journey began with a commitment to ethical practices and a passion for curating pieces that transcend seasons. Every garment in our collection is thoughtfully selected to bring you the perfect blend of contemporary trends and enduring elegance.</p>
+    <p>Today, we're proud to serve a community of individuals who value authenticity, craftsmanship, and style that feels uniquely theirs.</p>
+  </div>
+  <div class="story-image">
+    <div class="story-image-overlay">
+      <img src="imgabout1.jpg" style="width: 100%;
+      height: 100%;">
+      <p>Febbza.clothing store, Kerala</p>
+      <small>Est. 2026</small>
+    </div>
+  </div>
+</div>
+
+<!-- ===== VALUES SECTION ===== -->
+<div class="values-section">
+  <div class="values-header">
+    <h2>what we believe in</h2>
+    <p>Our values shape every decision we make, from design to delivery.</p>
+  </div>
+
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">
+        <i class="fas fa-leaf"></i>
+      </div>
+      <h3>sustainable</h3>
+      <p>We're committed to ethical sourcing and eco-friendly practices, ensuring fashion that respects both people and planet.</p>
+    </div>
+
+    <div class="value-card">
+      <div class="value-icon">
+        <i class="fas fa-hand-sparkles"></i>
+      </div>
+      <h3>artisanal quality</h3>
+      <p>Every piece is crafted with attention to detail, using premium materials that stand the test of time.</p>
+    </div>
+
+    <div class="value-card">
+      <div class="value-icon">
+        <i class="fas fa-heart"></i>
+      </div>
+      <h3>inclusive</h3>
+      <p>Fashion is for everyone. We celebrate diversity and design for all bodies, styles, and identities.</p>
+    </div>
+
+    <div class="value-card">
+      <div class="value-icon">
+        <i class="fas fa-clock"></i>
+      </div>
+      <h3>timeless</h3>
+      <p>We create pieces that transcend trends — designed to be cherished season after season.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== STATS SECTION ===== -->
+<div class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <h3>10k+</h3>
+      <p>happy customers</p>
+    </div>
+    <div class="stat-item">
+      <h3>500+</h3>
+      <p>curated styles</p>
+    </div>
+    <div class="stat-item">
+      <h3>4.8</h3>
+      <p>customer rating</p>
+    </div>
+    <div class="stat-item">
+      <h3>2020</h3>
+      <p>founded</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEAM SECTION ===== -->
+<div class="team-section">
+  <div class="team-header">
+    <h2>meet the founders</h2>
+    <p>The passionate people behind Febbza</p>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-member">
+      <div class="member-image">
+        <img src="p3.JPG?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="febin">
+      </div>
+      <h3>febin</h3>
+      <p>Creative Director & Head of Design</p>
+      <div class="member-social">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <!--<div class="team-member">
+      <div class="member-image">
+        <img src="p3.JPG?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="febin">
+      </div>
+      <h3>Febin</h3>
+      <p>Head of Design</p>
+      <div class="member-social">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>-->
+
+    <div class="team-member">
+      <div class="member-image">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Anjali Kapoor">
+      </div>
+      <h3>Anjali Kapoor</h3>
+      <p>Customer Experience</p>
+      <div class="member-social">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+
+    <div class="team-member">
+      <div class="member-image">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Vikram Singh">
+      </div>
+      <h3>Vikram Singh</h3>
+      <p>Operations Lead</p>
+      <div class="member-social">
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="footer-section">
+    <a href="about.html"><h3 id="about">about us</h3>
+    <p>We bring you the latest styles with a timeless touch — affordable, conscious, and curated.</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-section">
+    <h3>quick links</h3>
+    <a href="#">FAQs</a>
+    <a href="#">Shipping & returns</a>
+    <a href="#">size guide</a>
+    <a href="#">gift cards</a>
+  </div>
+
+  <div class="footer-section">
+    <a href="contact.html"><h3>contact</h3>
+    <p><i class="fas fa-envelope" style="margin-right:8px;"></i> hello@febbzaclothing.in</p>
+    <p><i class="fas fa-phone-alt" style="margin-right:8px;"></i> +91 012 345 6789</p>
+    <p><i class="fas fa-map-pin" style="margin-right:8px;"></i> kerala · India</p>
+  </div>
+</footer>
+
+<!-- menu toggle script -->
+<script>
+  (function() {
+    const menuToggle = document.getElementById("menu-toggle");
+    const navCenter = document.getElementById("nav-center");
+    const navRight = document.getElementById("nav-right");
+
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        navCenter.classList.toggle("active");
+        navRight.classList.toggle("active");
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>

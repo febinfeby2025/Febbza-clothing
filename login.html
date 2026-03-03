@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Febbza · sign in / register</title>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Font for elegance -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(145deg, #f5f3f7 0%, #e9e6ed 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #1e1e2f;
+    }
+
+    /* simple navbar to keep consistency */
+    .mini-nav {
+      background: #0b0b14;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .mini-nav a {
+      color: #f0f0f5;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .mini-nav a:hover {
+      color: #d4a373;
+    }
+
+    .mini-nav .brand {
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      font-size: 1.3rem;
+    }
+
+    /* main container – holds both cards side by side */
+    .auth-container {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1300px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* shared card styling */
+    .auth-card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 40px;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(212, 163, 115, 0.15) inset;
+      padding: 2.8rem 2.5rem;
+      width: 100%;
+      max-width: 440px;
+      transition: transform 0.2s ease;
+    }
+
+    .auth-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .auth-header h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(130deg, #1e1e2f, #3a2c3f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-header p {
+      color: #5e5e7a;
+      font-weight: 400;
+    }
+
+    .auth-header p a {
+      color: #d4a373;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px dashed #d4a37377;
+    }
+
+    .auth-header p a:hover {
+      color: #b57d4a;
+    }
+
+    /* form elements */
+    .input-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .input-group i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8a8aa8;
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 1rem 1rem 1rem 3rem;
+      border: 2px solid #e3dfea;
+      border-radius: 60px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: white;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #d4a373;
+      box-shadow: 0 0 0 4px #d4a37330;
+    }
+
+    .input-group input::placeholder {
+      color: #a9a9c5;
+      font-weight: 300;
+    }
+
+    /* utility row (remember me + forgot) */
+    .auth-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1rem 0 2rem;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #3d3d5c;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      accent-color: #d4a373;
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    .forgot-link {
+      color: #7a7a9e;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover {
+      color: #d4a373;
+      border-bottom-color: #d4a373;
+    }
+
+    /* button */
+    .auth-btn {
+      background: #0b0b14;
+      border: none;
+      width: 100%;
+      padding: 1rem;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      box-shadow: 0 8px 20px -5px #0b0b1470;
+    }
+
+    .auth-btn i {
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .auth-btn:hover {
+      background: #d4a373;
+      color: #0b0b14;
+      box-shadow: 0 15px 30px -8px #d4a373b0;
+    }
+
+    .auth-btn:hover i {
+      transform: translateX(4px);
+    }
+
+    /* divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #8a8aa8;
+      margin: 2rem 0 1.2rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 2px solid #dddaea;
+    }
+
+    .divider span {
+      padding: 0 1rem;
+      font-weight: 500;
+    }
+
+    /* social icons */
+    .social-login {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .social-icon {
+      background: white;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #3d3d5c;
+      font-size: 1.5rem;
+      box-shadow: 0 5px 12px #d4a37340;
+      transition: all 0.2s;
+      text-decoration: none;
+      border: 1px solid #e9e2f0;
+    }
+
+    .social-icon:hover {
+      background: #d4a373;
+      color: white;
+      transform: scale(1.1) translateY(-3px);
+    }
+
+    /* register extra text */
+    .terms {
+      margin-top: 1.8rem;
+      font-size: 0.85rem;
+      color: #6b6b8d;
+      text-align: center;
+    }
+
+    .terms a {
+      color: #1e1e2f;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid #d4a373;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .auth-container {
+        flex-direction: column;
+        padding: 1.5rem;
+      }
+      .auth-card {
+        max-width: 480px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mini-nav {
+        padding: 1rem 1.2rem;
+      }
+      .auth-card {
+        padding: 2rem 1.5rem;
+      }
+      .auth-header h2 {
+        font-size: 1.9rem;
+      }
+      .social-login {
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- tiny nav to keep brand consistency -->
+  <nav class="mini-nav">
+    <a href="index.html" class="brand">febbza</a>
+    <span style="flex:1"></span>
+    <a href="index.html" style="margin-right:1.5rem;"><i class="fas fa-arrow-left"></i> back to shop</a>
+  </nav>
+
+  <div class="auth-container">
+    <!-- LOGIN CARD -->
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>welcome back</h2>
+        <p>don't have an account? <a href="register.html" id="switch-to-register">join us</a></p>
+      </div>
+
+      <form id="login-form" action="#" method="post">
+        <div class="input-group">
+          <i class="fas fa-envelope"></i>
+          <input type="email" placeholder="Email address" id="login-email" required />
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" placeholder="Password" id="login-password" required />
+        </div>
+
+        <div class="auth-options">
+          <label class="checkbox-label">
+            <input type="checkbox" checked /> <span>remember me</span>
+          </label>
+          <a href="#" class="forgot-link">forgot?</a>
+        </div>
+
+        <button type="submit" class="auth-btn">
+          <span>sign in</span> <i class="fas fa-arrow-right"></i>
+        </button>
+
+        <div class="divider"><span>or continue with</span></div>
+
+        <div class="social-login">
+          <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-apple"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+        </div>
+      </form>
+    </div>
+
+    
+    </div>
+  </div>
+
+  <!-- simple toggle just for demo: clicking "join us" / "sign in" swaps focus 
+       (no actual hiding, just smooth scroll + visual cue) -->
+  <script>
+    (function() {
+      const loginCard = document.querySelector('.auth-card:first-child');
+      const registerCard = document.getElementById('register-card');
+      const switchToRegister = document.getElementById('switch-to-register');
+      const switchToLogin = document.getElementById('switch-to-login');
+
+     /* if (switchToRegister) {
+        switchToRegister.addEventListener('click', function(e) {
+          e.preventDefault();
+          registerCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          // subtle highlight
+          registerCard.style.transition = 'box-shadow 0.3s';
+          registerCard.style.boxShadow = '0 0 0 3px #d4a373, 0 30px 60px -20px black';
+          setTimeout(() => {
+            registerCard.style.boxShadow = '0 30px 60px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(212, 163, 115, 0.15) inset';
+          }, 800);
+        });
+      }
+
+      if (switchToLogin) {
+        switchToLogin.addEventListener('click', function(e) {
+          e.preventDefault();
+          loginCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          loginCard.style.transition = 'box-shadow 0.3s';
+          loginCard.style.boxShadow = '0 0 0 3px #d4a373, 0 30px 60px -20px black';
+          setTimeout(() => {
+            loginCard.style.boxShadow = '0 30px 60px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(212, 163, 115, 0.15) inset';
+          }, 800);
+        });
+      }*/
+
+      // very basic demo: prevent form submit and just toast (no actual POST)
+      const forms = document.querySelectorAll('form');
+      forms.forEach(form => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('✨ (demo) form submitted — connection to server simulated.');
+        });
+      });
+    })();
+  </script>
+
+  <!-- subtle footer (just for style) -->
+  <div style="text-align: center; padding: 1.5rem; color: #6b6b8d; font-size:0.9rem;">
+    <span>© Elysian — secure checkout & privacy first</span>
+  </div>
+</body>
+</html>

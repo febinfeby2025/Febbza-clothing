@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Febbza· home</title>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Font for elegance -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #faf9fc;
+      color: #1e1e2f;
+      line-height: 1.5;
+    }
+
+    /* ===== NAVBAR — crisp dark ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0b0b14;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar a {
+      color: #f0f0f5;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: color 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar a:hover {
+      color: #d4a373;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-center {
+      flex-grow: 1;
+      justify-content: center;
+    }
+
+    /* hamburger */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ===== HERO SECTION — elevated ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 85vh;
+      min-height: 600px;
+      background: linear-gradient(105deg, #0f0f1a 0%, #2a2438 100%);
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+      mix-blend-mode: luminosity;
+      transition: transform 1.2s ease;
+    }
+
+    .hero:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-content {
+      position: absolute;
+      top: 50%;
+      left: 8%;
+      transform: translateY(-50%);
+      color: white;
+      max-width: 700px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      z-index: 2;
+    }
+
+    .hero-content h1 {
+      font-size: 4.5rem;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-accent {
+      color: #d4a373;
+      font-weight: 300;
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 500px;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .hero-btn {
+      background: #d4a373;
+      border: none;
+      color: #0b0b14;
+      font-weight: 600;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      box-shadow: 0 10px 20px -8px #d4a37380;
+      text-decoration: none;
+    }
+
+    .hero-btn:hover {
+      background: white;
+      color: #1e1e2f;
+      box-shadow: 0 18px 30px -10px #ffffff60;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .section-header {
+      text-align: center;
+      padding: 4rem 1.5rem 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #1e1e2f, #5a4a7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.3rem;
+    }
+
+    .section-header p {
+      color: #6b6b8b;
+      font-size: 1.1rem;
+    }
+
+    /* ===== CATEGORY GRID — modern cards ===== */
+    .category-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 2rem 2rem 4rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .category-card {
+      background: white;
+      border-radius: 30px;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      width: 260px;
+      text-align: center;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .category-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 32px 45px -16px #3a2e4e80;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .category-card:hover .card-image img {
+      transform: scale(1.08);
+    }
+
+    .card-title {
+      background: #ffffffdd;
+      backdrop-filter: blur(4px);
+      padding: 1.2rem 0;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #1e1e2f;
+      border-top: 1px solid #f0e9ff;
+    }
+
+    .card-title i {
+      color: #d4a373;
+      margin-right: 8px;
+    }
+
+    /* ===== FOOTER — elegant dark ===== */
+    .footer {
+      background: #0b0b14;
+      color: #b9b9d6;
+      padding: 3rem 2.5rem;
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+
+    .footer h3 {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer p, .footer a {
+      color: #b0b0cf;
+      text-decoration: none;
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .footer a:hover {
+      color: #d4a373;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 0.8rem;
+    }
+
+    .social-icons a {
+      font-size: 1.4rem;
+      color: #b0b0cf;
+      transition: color 0.2s;
+    }
+
+    .social-icons a:hover {
+      color: #d4a373;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 1.2rem;
+      }
+
+      .nav-center, .nav-right {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: #0b0b14;
+        padding: 1rem 0 0.5rem;
+        gap: 0.7rem;
+      }
+
+      .nav-center.active, .nav-right.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero {
+        height: 70vh;
+        min-height: 500px;
+      }
+
+      .hero-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-accent {
+        font-size: 1.2rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+      }
+
+      .category-grid {
+        gap: 1.5rem;
+        padding: 1.5rem 1rem;
+      }
+
+      .category-card {
+        width: 200px;
+      }
+
+      .card-image {
+        height: 240px;
+      }
+
+      .footer {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .category-card {
+        width: 160px;
+      }
+
+      .card-image {
+        height: 200px;
+      }
+
+      .card-title {
+        font-size: 1rem;
+        padding: 0.8rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="nav-left">
+      <span class="menu-toggle" id="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </span>
+      <a href="index.html" style="font-weight:600; letter-spacing:-0.3px;">febbza</a>
+    </div>
+
+    <div class="nav-center" id="nav-center">
+      <a href="index.html">Home</a>
+      <a href="mens.html">Men</a>
+      <a href="womens.html">Women</a>
+      <a href="kids.html">Kids</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About</a>
+    </div>
+
+    <div class="nav-right" id="nav-right">
+      <a href="cart.html"><i class="fas fa-shopping-cart"></i><span style="margin-left:5px;">cart</span></a>
+      <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+      <a href="login.html"><i class="fas fa-user"></i></a>
+    </div>
+  </nav>
+</header>
+
+<!-- ===== HERO SECTION — elevated ===== -->
+<section class="hero">
+  <img src="bgmen.webp" alt="men's fashion hero" />
+  <div class="hero-content">
+    <span class="hero-accent">new arrivals</span>
+    <h1>define your<br>edge</h1>
+    <p>Effortless style, premium comfort — discover the collection that speaks to you.</p>
+    <a href="men.html" class="hero-btn">shop now <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<!-- ===== MEN'S COLLECTION SECTION ===== -->
+<div class="section-header">
+  <h2>men’s edit</h2>
+  <p>curated essentials • fresh drops</p>
+</div>
+
+<main class="category-grid">
+  <a href="mens formals.html" class="category-card">
+    <div class="card-image">
+      <img src="formal shirt.webp" alt="formal shirts" loading="lazy" />
+    </div>
+    <div class="card-title">
+      <i class="fas fa-tshirt"></i> formal shirts
+    </div>
+  </a>
+
+  <a href="mens Casual.html" class="category-card">
+    <div class="card-image">
+      <img src="casual shirt two.jpg" alt="casual shirts" loading="lazy" />
+    </div>
+    <div class="card-title">
+      <i class="fas fa-vest"></i> casual shirts
+    </div>
+  </a>
+
+  <a href="mens t shirt.html" class="category-card">
+    <div class="card-image">
+      <img src="tshirt men.webp" alt="t-shirts" loading="lazy" />
+    </div>
+    <div class="card-title">
+      <i class="fas fa-shirt"></i> t‑shirts
+    </div>
+  </a>
+
+  <a href="mens Pants.html" class="category-card">
+    <div class="card-image">
+      <img src="jeans men.jpg" alt="jeans" loading="lazy" />
+    </div>
+    <div class="card-title">
+      <i class="fas fa-jeans"></i> jeans
+    </div>
+  </a>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+  <div class="footer-section">
+    <a href="about.html"><h3 id="about">about us</h3>
+    <p>We bring you the latest styles with a timeless touch — affordable, conscious, and curated.</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest"></i></a>
+      <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+  <div class="footer-section">
+    <h3>quick links</h3>
+    <a href="#">FAQs</a>
+    <a href="#">Shipping & returns</a>
+    <a href="#">size guide</a>
+    <a href="#">gift cards</a>
+  </div>
+
+  <div class="footer-section">
+    <a href="contact.html"><h3>contact</h3>
+    <p><i class="fas fa-envelope" style="margin-right:8px;"></i> hello@febbzaclothing.in</p>
+    <p><i class="fas fa-phone-alt" style="margin-right:8px;"></i> +91 012 345 6789</p>
+    <p><i class="fas fa-map-pin" style="margin-right:8px;"></i> kerala · India</p>
+  </div>
+</footer>
+
+<!-- mobile menu toggle script -->
+<script>
+  (function() {
+    const menuToggle = document.getElementById("menu-toggle");
+    const navCenter = document.getElementById("nav-center");
+    const navRight = document.getElementById("nav-right");
+
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        navCenter.classList.toggle("active");
+        navRight.classList.toggle("active");
+      });
+    }
+  })();
+</script>
+
+</body>
+</html>
